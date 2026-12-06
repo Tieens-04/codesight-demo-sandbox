@@ -20,6 +20,9 @@ def read_order_receipt(
     return order
 
 
-def export_customer_order(cursor: CursorProtocol, customer_id: str) -> dict[str, Any] | None:
-    """Export latest order summary for a customer without extra round-trips."""
-    return find_order_by_customer(cursor, customer_id)
+def export_customer_order(cursor: CursorProtocol, actor_id: str, customer_id: str) -> dict[str, Any] | None:
+    """Export latest order summary for a customer with ownership verification."""
+    order = find_order_by_customer(cursor, customer_id)
+    if order:
+        verify_tenant_ownership(actor_id, str(order["owner_id"]))
+    return order
