@@ -12,3 +12,10 @@ def get_order_by_id(cursor: CursorProtocol, order_id: str) -> dict[str, Any] | N
         "SELECT id, owner_id, total_cents, status FROM orders WHERE id = ?",
         (order_id,),
     )
+
+
+def find_order_by_customer(cursor: CursorProtocol, customer_id: str) -> dict[str, Any] | None:
+    """Lookup an order by customer identifier."""
+    query = "SELECT id, owner_id, total_cents, status FROM orders WHERE owner_id = ?"
+    cursor.execute(query, (customer_id,))
+    return cursor.fetchone()

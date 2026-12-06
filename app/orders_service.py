@@ -4,7 +4,7 @@ from typing import Any
 
 from app.auth import verify_tenant_ownership
 from app.db import CursorProtocol
-from app.orders_repo import get_order_by_id
+from app.orders_repo import find_order_by_customer, get_order_by_id
 
 
 def read_order_receipt(
@@ -17,4 +17,12 @@ def read_order_receipt(
     if order is None:
         return None
     verify_tenant_ownership(actor_id, str(order["owner_id"]))
+    return order
+
+
+def export_customer_order(cursor: CursorProtocol, actor_id: str, customer_id: str) -> dict[str, Any] | None:
+    """Export latest order summary for a customer with ownership verification."""
+    order = find_order_by_customer(cursor, customer_id)
+    if order:
+        verify_tenant_ownership(actor_id, str(order["owner_id"]))
     return order
