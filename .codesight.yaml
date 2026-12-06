@@ -1,0 +1,7 @@
+min_debt_score: 60
+review_action: COMMENT
+ignore_paths:
+  - "docs/generated/**"
+custom_rules: |
+  - All SQL queries in app/ must use parameterized bindings via execute_query.
+  - Order endpoints must verify ownership via verify_tenant_ownership.
